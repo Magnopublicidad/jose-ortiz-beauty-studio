@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>José Ortiz · Beauty Studio — Catálogo</title>
+<meta name="description" content="Catálogo digital de José Ortiz Beauty Studio. Color y balayage, corte, maquillaje y nails spa en Bogotá. Reserva por WhatsApp.">
+<meta name="theme-color" content="#f6efe4">
+<link rel="preload" href="assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/logo.webp" as="image">
+<style>
+@font-face{
+  font-family:'Cormorant';
+  src:url('assets/fonts/cormorant-garamond-600.woff2') format('woff2');
+  font-weight:600;font-style:normal;font-display:swap;
+}
+:root{
+  --cream:#f6efe4; --cream-2:#efe5d4; --paper:#fbf7ef;
+  --espresso:#3a2a1e; --espresso-2:#5b4636; --muted:#8a7765;
+  --gold:#b08d3e; --gold-2:#caa658; --line:rgba(58,42,30,.14);
+  --wa:#1faf54; --shadow:0 14px 34px -18px rgba(58,42,30,.45);
+  --serif:'Cormorant',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--espresso);background:var(--cream);
+  -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+::selection{background:var(--gold-2);color:#fff}
+
+.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 22px}
+.overline{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.serif{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:.01em}
+.divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:0 auto;color:var(--gold)}
+.divider::before,.divider::after{content:"";height:1px;width:54px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.diamond{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex:0 0 auto}
+
+/* hero */
+.hero{min-height:46vh;max-height:50vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:34px 22px 26px;position:relative;
+  background:radial-gradient(120% 80% at 50% -10%, #fffdf8 0%, transparent 55%),
+    radial-gradient(90% 70% at 50% 120%, var(--cream-2) 0%, transparent 60%),var(--cream);
+  border-bottom:1px solid var(--line)}
+.hero-logo{width:min(228px,62vw);height:auto;margin-bottom:16px}
+.hero-tag{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--espresso-2);font-weight:600}
+.hero-sub{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:30ch}
+.hero-loc{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:12.5px;
+  color:var(--espresso-2);border:1px solid var(--line);background:rgba(255,255,255,.5);
+  padding:7px 14px;border-radius:40px}
+.hero-loc svg{width:13px;height:13px;fill:var(--gold)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(246,239,228,.9);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;gap:8px;overflow-x:auto;padding:11px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+  color:var(--espresso-2);text-decoration:none;padding:8px 15px;border:1px solid var(--line);
+  border-radius:40px;background:var(--paper);transition:.25s;white-space:nowrap}
+.nav a.active{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+
+/* trust */
+.trust{background:var(--espresso);color:var(--cream)}
+.trust .wrap{display:flex;justify-content:space-around;text-align:center;padding:26px 22px;gap:10px}
+.trust .n{font-family:var(--serif);font-size:32px;color:var(--gold-2);line-height:1}
+.trust .l{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#d9cab4;margin-top:6px}
+
+/* section */
+section.cat{padding:54px 0 22px;overflow:hidden}
+.cat:nth-of-type(even){background:var(--paper)}
+.cat-head{text-align:center;margin-bottom:8px}
+.cat-head h2{font-size:clamp(33px,9vw,46px);margin:10px 0 4px}
+.cat-head p{font-size:14.5px;color:var(--muted);max-width:34ch;margin:8px auto 0}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:18px auto 0;max-width:90%}
+.tags li{font-size:11.5px;letter-spacing:.05em;color:var(--espresso-2);border:1px solid var(--line);
+  border-radius:30px;padding:5px 12px;background:var(--cream)}
+
+/* CAROUSEL */
+.carousel-wrap{position:relative;margin-top:22px}
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:6px 22px 12px;scroll-padding:22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;height:clamp(330px,52vh,430px);scroll-snap-align:center;border-radius:16px;
+  overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.6);
+  background:var(--cream-2);cursor:zoom-in}
+.shot img{height:100%;width:auto;max-width:none;transition:transform .5s ease}
+.shot:active img{transform:scale(.99)}
+.cbtn{position:absolute;top:calc(50% - 14px);transform:translateY(-50%);z-index:5;width:42px;height:42px;
+  border-radius:50%;border:1px solid var(--line);background:rgba(251,247,239,.92);color:var(--espresso);
+  font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 16px -8px rgba(58,42,30,.5);
+  display:flex;align-items:center;justify-content:center;transition:.2s}
+.cbtn:active{transform:translateY(-50%) scale(.92)}
+.cprev{left:8px} .cnext{right:8px}
+.cbtn[hidden]{display:none}
+.swipe-hint{text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin-top:6px}
+
+/* INSPIRATION — Pinterest-style masonry collage */
+.insp-title{white-space:nowrap;font-size:26px}
+.insp-grid{columns:2;column-gap:9px;margin-top:24px}
+.ishot{position:relative;break-inside:avoid;margin:0 0 9px;border-radius:14px;overflow:hidden;
+  cursor:zoom-in;background:var(--cream-2);box-shadow:0 9px 22px -13px rgba(58,42,30,.55);
+  border:1px solid rgba(255,255,255,.55)}
+.ishot img{width:100%;height:auto;display:block;transition:transform .5s ease}
+.ishot::after{content:"";position:absolute;inset:0;background:rgba(58,42,30,0);transition:.3s;pointer-events:none}
+.ishot:hover img,.ishot:focus img{transform:scale(1.05)}
+.ishot:hover::after{background:rgba(58,42,30,.1)}
+
+/* WA button — always single line */
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  margin:24px auto 0;padding:15px 16px;border:none;cursor:pointer;background:var(--espresso);
+  color:var(--cream);border-radius:14px;font-family:var(--sans);
+  font-size:clamp(12.5px,3.5vw,15px);font-weight:600;letter-spacing:.01em;white-space:nowrap;
+  box-shadow:var(--shadow);transition:.2s;text-decoration:none}
+.wa-btn:active{transform:translateY(1px)}
+.wa-btn svg{width:20px;height:20px;fill:var(--gold-2);flex:0 0 auto}
+.wa-btn span:first-of-type{overflow:hidden;text-overflow:ellipsis}
+.wa-btn .arrow{opacity:.55;font-size:17px;flex:0 0 auto}
+.cat .wa-btn{max-width:636px}
+
+/* treatments */
+.treat{background:var(--cream-2);border:1px solid var(--line);border-radius:18px;padding:30px 24px;
+  text-align:center;margin-top:18px}
+.treat h3{font-family:var(--serif);font-size:30px;margin-bottom:6px}
+.treat p{font-size:14px;color:var(--muted);max-width:34ch;margin:0 auto}
+
+/* nails extras */
+.specialist{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px auto 0;
+  font-size:13.5px;color:var(--espresso-2)}
+.specialist b{font-family:var(--serif);font-size:19px;color:var(--espresso);font-weight:600}
+.price-btn{display:inline-flex;align-items:center;gap:9px;margin:16px auto 0;background:var(--paper);
+  border:1.5px solid var(--gold);color:var(--espresso);border-radius:40px;padding:10px 20px;
+  font-size:14px;font-weight:600;cursor:pointer}
+.price-btn .pill{background:var(--gold);color:#fff;border-radius:30px;padding:2px 11px;font-size:13px}
+
+/* location */
+.loc{background:var(--espresso);color:var(--cream);text-align:center;padding:52px 0}
+.loc .overline{color:var(--gold-2)}
+.loc h2{font-family:var(--serif);font-size:34px;margin:10px 0 8px}
+.loc address{font-style:normal;font-size:15px;color:#e6d8c4}
+.loc a.map{display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:1.5px solid var(--gold-2);
+  color:var(--gold-2);text-decoration:none;padding:11px 22px;border-radius:40px;font-size:14px;font-weight:600}
+
+/* footer */
+footer{background:#2c2016;color:#cbbaa3;text-align:center;padding:40px 22px 110px}
+.f-logo{font-family:var(--serif);font-size:26px;color:var(--cream);letter-spacing:.04em}
+.f-sub{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-2);margin-top:4px}
+.socials{display:flex;gap:16px;justify-content:center;margin:22px 0 16px}
+.socials a{color:#cbbaa3;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.18);
+  border-radius:30px;padding:8px 16px;transition:.2s}
+.socials a:hover{color:var(--cream);border-color:var(--gold-2)}
+.copy{font-size:11px;color:#7c6c58;margin-top:14px}
+
+/* floating WA */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;
+  background:var(--wa);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px -6px rgba(31,175,84,.7);border:none;cursor:pointer}
+.fab svg{width:30px;height:30px;fill:#fff}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(28,20,14,.95);display:none;
+  flex-direction:column;align-items:center;justify-content:center;padding:18px;touch-action:pan-y}
+.lb.open{display:flex}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;width:100%;position:relative;min-height:0}
+.lb-stage img{max-width:100%;max-height:78vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);
+  user-select:none;-webkit-user-drag:none}
+.lb-x{position:absolute;top:14px;right:18px;color:#fff;font-size:34px;line-height:1;background:none;
+  border:none;cursor:pointer;opacity:.85;z-index:3}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.14);color:#fff;border:none;font-size:26px;cursor:pointer;z-index:3;
+  display:flex;align-items:center;justify-content:center;transition:.2s}
+.lb-nav:active{background:rgba(255,255,255,.28)}
+.lb-prev{left:10px} .lb-next{right:10px}
+.lb-bar{display:flex;align-items:center;gap:16px;justify-content:center;padding:16px 10px 4px;flex:0 0 auto}
+.lb-count{color:#d9cab4;font-size:13px;letter-spacing:.12em}
+.lb-wa{display:none;align-items:center;gap:9px;background:var(--wa);color:#fff;border:none;border-radius:40px;
+  padding:12px 20px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer}
+.lb-wa.show{display:inline-flex}
+.lb-wa svg{width:18px;height:18px;fill:#fff}
+
+@media(min-width:560px){
+  .shot{height:clamp(360px,56vh,460px)}
+  .insp-grid{columns:3}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-logo" src="assets/img/logo.webp" width="600" height="364" alt="José Ortiz Beauty Studio">
+  <p class="hero-tag">Belleza integral</p>
+  <p class="hero-sub">Hair · Nails · Makeup — expertos en técnicas de balayage</p>
+  <span class="hero-loc">
+    <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+    Calle 138 # 50-08, Bogotá
+  </span>
+</header>
+
+<nav class="nav" aria-label="Categorías">
+  <div class="nav-inner">
+    <a href="#color" class="active">Color &amp; Balayage</a>
+    <a href="#corte">Corte</a>
+    <a href="#tratamientos">Tratamientos</a>
+    <a href="#maquillaje">Maquillaje</a>
+    <a href="#unas">Uñas</a>
+    <a href="#inspiracion">Inspiración</a>
+  </div>
+</nav>
+
+<div class="trust">
+  <div class="wrap">
+    <div><div class="n">+200</div><div class="l">Trabajos</div></div>
+    <div><div class="n">5.7K</div><div class="l">Seguidores</div></div>
+    <div><div class="n">3</div><div class="l">Especialidades</div></div>
+  </div>
+</div>
+
+<section class="cat" id="color">
+  <div class="wrap cat-head">
+    <span class="overline">Cabello</span>
+    <h2 class="serif">Color &amp; Balayage</h2>
+    <div class="divider"><span class="diamond"></span></div>
+    <p>Iluminaciones a medida y transiciones de color con la técnica que nos distingue.</p>
+    <ul class="tags"><li>Balayage</li><li>Diseño de color</li><li>Mechas</li><li>Rubios</li><li>Iluminación</li></ul>
+  </div>
+    <div class="carousel-wrap">
+      <button class="cbtn cprev" type="button" aria-label="Anterior">&#8249;</button>
+      <div class="carousel" data-insp="0">
+        <figure class="shot" data-full="assets/img/color/c1.webp">
+          <img src="assets/img/color/c1.webp" width="900" height="1048" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c2.webp">
+          <img src="assets/img/color/c2.webp" width="900" height="1164" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c3.webp">
+          <img src="assets/img/color/c3.webp" width="900" height="1271" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c4.webp">
+          <img src="assets/img/color/c4.webp" width="900" height="1169" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c5.webp">
+          <img src="assets/img/color/c5.webp" width="900" height="990" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c6.webp">
+          <img src="assets/img/color/c6.webp" width="900" height="1249" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c7.webp">
+          <img src="assets/img/color/c7.webp" width="900" height="1213" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c8.webp">
+          <img src="assets/img/color/c8.webp" width="900" height="1085" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c9.webp">
+          <img src="assets/img/color/c9.webp" width="900" height="1168" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c10.webp">
+          <img src="assets/img/color/c10.webp" width="900" height="1215" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c11.webp">
+          <img src="assets/img/color/c11.webp" width="772" height="1272" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c12.webp">
+          <img src="assets/img/color/c12.webp" width="774" height="1018" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c13.webp">
+          <img src="assets/img/color/c13.webp" width="900" height="1109" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c14.webp">
+          <img src="assets/img/color/c14.webp" width="900" height="957" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c15.webp">
+          <img src="assets/img/color/c15.webp" width="900" height="981" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c16.webp">
+          <img src="assets/img/color/c16.webp" width="900" height="966" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c17.webp">
+          <img src="assets/img/color/c17.webp" width="900" height="1116" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c18.webp">
+          <img src="assets/img/color/c18.webp" width="900" height="1093" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c19.webp">
+          <img src="assets/img/color/c19.webp" width="900" height="1215" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/color/c20.webp">
+          <img src="assets/img/color/c20.webp" width="900" height="1236" loading="lazy" decoding="async" alt="Balayage y diseño de color — José Ortiz Beauty Studio">
+        </figure>
+      </div>
+      <button class="cbtn cnext" type="button" aria-label="Siguiente">&#8250;</button>
+      <p class="swipe-hint">desliza para ver más &rarr;</p>
+    </div>
+  <div class="wrap"><a class="wa-btn" data-wa="Color &amp; Balayage"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.6l7.9-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a13 13 0 01-2-6.9C2.9 8.8 8.8 2.9 16 2.9c3.5 0 6.7 1.4 9.2 3.8a13 13 0 013.8 9.2c0 7.2-5.8 13-13 13zm7.1-9.7c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2s-1 1.3-1.2 1.5c-.2.2-.4.3-.8.1s-1.6-.6-3.1-1.9c-1.1-1-1.9-2.3-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg><span>Reservar color por WhatsApp</span><span class="arrow">&rarr;</span></a></div>
+</section>
+
+<section class="cat" id="corte">
+  <div class="wrap cat-head">
+    <span class="overline">Cabello</span>
+    <h2 class="serif">Corte &amp; Peinado</h2>
+    <div class="divider"><span class="diamond"></span></div>
+    <p>Cortes que se adaptan a tu rostro, terminados con blower y movimiento.</p>
+    <ul class="tags"><li>Corte</li><li>Blower</li><li>Ondas</li><li>Capas</li></ul>
+  </div>
+    <div class="carousel-wrap">
+      <button class="cbtn cprev" type="button" aria-label="Anterior">&#8249;</button>
+      <div class="carousel" data-insp="0">
+        <figure class="shot" data-full="assets/img/corte/co1.webp">
+          <img src="assets/img/corte/co1.webp" width="900" height="1227" loading="lazy" decoding="async" alt="Corte y peinado — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/corte/co2.webp">
+          <img src="assets/img/corte/co2.webp" width="900" height="1179" loading="lazy" decoding="async" alt="Corte y peinado — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/corte/co3.webp">
+          <img src="assets/img/corte/co3.webp" width="892" height="1200" loading="lazy" decoding="async" alt="Corte y peinado — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/corte/co4.webp">
+          <img src="assets/img/corte/co4.webp" width="900" height="1146" loading="lazy" decoding="async" alt="Corte y peinado — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/corte/co5.webp">
+          <img src="assets/img/corte/co5.webp" width="900" height="1101" loading="lazy" decoding="async" alt="Corte y peinado — José Ortiz Beauty Studio">
+        </figure>
+      </div>
+      <button class="cbtn cnext" type="button" aria-label="Siguiente">&#8250;</button>
+      <p class="swipe-hint">desliza para ver más &rarr;</p>
+    </div>
+  <div class="wrap"><a class="wa-btn" data-wa="Corte &amp; Peinado"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.6l7.9-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a13 13 0 01-2-6.9C2.9 8.8 8.8 2.9 16 2.9c3.5 0 6.7 1.4 9.2 3.8a13 13 0 013.8 9.2c0 7.2-5.8 13-13 13zm7.1-9.7c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2s-1 1.3-1.2 1.5c-.2.2-.4.3-.8.1s-1.6-.6-3.1-1.9c-1.1-1-1.9-2.3-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg><span>Agendar corte por WhatsApp</span><span class="arrow">&rarr;</span></a></div>
+</section>
+
+<section class="cat" id="tratamientos">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="overline">Cabello</span>
+      <h2 class="serif">Tratamientos capilares</h2>
+      <div class="divider"><span class="diamond"></span></div>
+    </div>
+    <div class="treat">
+      <h3 class="serif">Cabello sano, ligero y con vida</h3>
+      <p>Hidratación profunda, brillo intenso y reestructuración de la fibra capilar.</p>
+      <ul class="tags"><li>Keratina</li><li>Hidratación milk_shake</li><li>Cóctel capilar</li><li>Terapia capilar</li></ul>
+    </div>
+    <a class="wa-btn" data-wa="Tratamiento capilar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.6l7.9-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a13 13 0 01-2-6.9C2.9 8.8 8.8 2.9 16 2.9c3.5 0 6.7 1.4 9.2 3.8a13 13 0 013.8 9.2c0 7.2-5.8 13-13 13zm7.1-9.7c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2s-1 1.3-1.2 1.5c-.2.2-.4.3-.8.1s-1.6-.6-3.1-1.9c-1.1-1-1.9-2.3-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg><span>Consultar por WhatsApp</span><span class="arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<section class="cat" id="maquillaje">
+  <div class="wrap cat-head">
+    <span class="overline">Makeup</span>
+    <h2 class="serif">Maquillaje</h2>
+    <div class="divider"><span class="diamond"></span></div>
+    <p>Maquillaje social que realza tus rasgos con acabados de piel natural.</p>
+    <ul class="tags"><li>Social</li><li>Piel natural</li><li>Ojos</li><li>Peinado</li></ul>
+  </div>
+    <div class="carousel-wrap">
+      <button class="cbtn cprev" type="button" aria-label="Anterior">&#8249;</button>
+      <div class="carousel" data-insp="0">
+        <figure class="shot" data-full="assets/img/maquillaje/m1.webp">
+          <img src="assets/img/maquillaje/m1.webp" width="900" height="951" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m2.webp">
+          <img src="assets/img/maquillaje/m2.webp" width="900" height="942" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m3.webp">
+          <img src="assets/img/maquillaje/m3.webp" width="900" height="985" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m4.webp">
+          <img src="assets/img/maquillaje/m4.webp" width="900" height="962" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m5.webp">
+          <img src="assets/img/maquillaje/m5.webp" width="900" height="1076" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m6.webp">
+          <img src="assets/img/maquillaje/m6.webp" width="900" height="1152" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m7.webp">
+          <img src="assets/img/maquillaje/m7.webp" width="900" height="900" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m8.webp">
+          <img src="assets/img/maquillaje/m8.webp" width="900" height="839" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m9.webp">
+          <img src="assets/img/maquillaje/m9.webp" width="900" height="947" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m10.webp">
+          <img src="assets/img/maquillaje/m10.webp" width="900" height="1067" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+        <figure class="shot" data-full="assets/img/maquillaje/m11.webp">
+          <img src="assets/img/maquillaje/m11.webp" width="900" height="845" loading="lazy" decoding="async" alt="Maquillaje — José Ortiz Beauty Studio">
+        </figure>
+      </div>
+      <button class="cbtn cnext" type="button" aria-label="Siguiente">&#8250;</button>
+      <p class="swipe-hint">desliza para ver más &rarr;</p>
+    </div>
+  <div class="wrap"><a class="wa-btn" data-wa="Maquillaje"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.6l7.9-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a13 13 0 01-2-6.9C2.9 8.8 8.8 2.9 16 2.9c3.5 0 6.7 1.4 9.2 3.8a13 13 0 013.8 9.2c0 7.2-5.8 13-13 13zm7.1-9.7c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2s-1 1.3-1.2 1.5c-.2.2-.4.3-.8.1s-1.6-.6-3.1-1.9c-1.1-1-1.9-2.3-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg><span>Agendar maquillaje por WhatsApp</span><span class="arrow">&rarr;</span></a></div>
+</section>
+
+<section class="cat" id="unas">
+  <div class="wrap cat-head">
+    <span class="overline">Nails Spa</span>
+    <h2 class="serif">Uñas</h2>
+    <div class="divider"><span class="diamond"></span></div>
+    <p>Manos y pies perfectos: técnicas, diseño y cuidado en un solo lugar.</p>
+    <ul class="tags">
+      <li>Acrílico</li><li>Poligel</li><li>Soft Gel</li><li>PressOn</li><li>Dipping</li><li>Rubber</li><li>Semipermanente</li><li>Manicura &amp; Pedicura</li>
+    </ul>
+    <div class="specialist">Especialista &middot; <b>Luz Peña</b></div>
+    <div><button class="price-btn" data-wa="Nails Spa">Manos y pies <span class="pill">$ por definir</span></button></div>
+    <a class="wa-btn" data-wa="Nails Spa"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.6l7.9-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a13 13 0 01-2-6.9C2.9 8.8 8.8 2.9 16 2.9c3.5 0 6.7 1.4 9.2 3.8a13 13 0 013.8 9.2c0 7.2-5.8 13-13 13zm7.1-9.7c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2s-1 1.3-1.2 1.5c-.2.2-.4.3-.8.1s-1.6-.6-3.1-1.9c-1.1-1-1.9-2.3-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg><span>Reservar uñas por WhatsApp</span><span class="arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<section class="cat" id="inspiracion">
+  <div class="wrap cat-head">
+    <span class="overline">Nails Spa</span>
+    <h2 class="serif insp-title">Inspírate y elige tu diseño</h2>
+    <div class="divider"><span class="diamond"></span></div>
+    <p>Toca un diseño para verlo en grande y desliza entre todos.</p>
+  </div>
+  <div class="wrap">
+    <div class="insp-grid" data-insp="1">
+      <figure class="ishot" data-full="assets/img/unas/u1.webp">
+        <img src="assets/img/unas/u1.webp" width="900" height="1002" loading="lazy" decoding="async" alt="Inspiración de uñas — José Ortiz Beauty Studio">
+      </figure>
+      <figure class="ishot" data-full="assets/img/unas/u2.webp">
+        <img src="assets/img/unas/u2.webp" width="900" height="1001" loading="lazy" decoding="async" alt="Inspiración de uñas — José Ortiz Beauty Studio">
+      </figure>
+      <figure class="ishot" data-full="assets/img/unas/u3.webp">
+        <img src="assets/img/unas/u3.webp" width="900" height="1020" loading="lazy" decoding="async" alt="Inspiración de uñas — José Ortiz Beauty Studio">
+      </figure>
+      <figure class="ishot" data-full="assets/img/unas/u4.webp">
+        <img src="assets/img/unas/u4.webp" width="900" height="900" loading="lazy" decoding="async" alt="Inspiración de uñas — José Ortiz Beauty Studio">
+      </figure>
+      <figure class="ishot" data-full="assets/img/unas/u5.webp">
+        <img src="assets/img/unas/u5.webp" width="900" height="1091" loading="lazy" decoding="async" alt="Inspiración de uñas — José Ortiz Beauty Studio">
+      </figure>
+      <figure class="ishot" data-full="assets/img/unas/u6.webp">
+        <img src="assets/img/unas/u6.webp" width="900" height="1167" loading="lazy" decoding="async" alt="Inspiración de uñas — José Ortiz Beauty Studio">
+      </figure>
+      <figure class="ishot" data-full="assets/img/unas/u7.webp">
+        <img src="assets/img/unas/u7.webp" width="900" height="1190" loading="lazy" decoding="async" alt="Inspiración de uñas — José Ortiz Beauty Studio">
+      </figure>
+      <figure class="ishot" data-full="assets/img/unas/u8.webp">
+        <img src="assets/img/unas/u8.webp" width="900" height="1084" loading="lazy" decoding="async" alt="Inspiración de uñas — José Ortiz Beauty Studio">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="loc">
+  <div class="wrap">
+    <span class="overline">Visítanos</span>
+    <h2>Estás a una cita de verte increíble</h2>
+    <address>Calle 138 # 50-08 &middot; Bogotá, Colombia</address>
+    <a class="map" href="https://maps.google.com/?q=Calle+138+%2350-08+Bogot%C3%A1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+      Cómo llegar
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="f-logo">José Ortiz</div>
+  <div class="f-sub">Beauty Studio</div>
+  <div class="socials">
+    <a href="https://instagram.com/joseortizbeautystudio" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.threads.net/@joseortizbeautystudio" target="_blank" rel="noopener">Threads</a>
+  </div>
+  <div class="copy">Hair · Nails · Makeup — Bogotá</div>
+</footer>
+
+<button class="fab" data-wa="cita" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.6l7.9-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a13 13 0 01-2-6.9C2.9 8.8 8.8 2.9 16 2.9c3.5 0 6.7 1.4 9.2 3.8a13 13 0 013.8 9.2c0 7.2-5.8 13-13 13zm7.1-9.7c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2s-1 1.3-1.2 1.5c-.2.2-.4.3-.8.1s-1.6-.6-3.1-1.9c-1.1-1-1.9-2.3-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg></button>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-x" aria-label="Cerrar">&times;</button>
+  <div class="lb-stage">
+    <button class="lb-nav lb-prev" aria-label="Anterior">&#8249;</button>
+    <img id="lb-img" src="" alt="Diseño ampliado">
+    <button class="lb-nav lb-next" aria-label="Siguiente">&#8250;</button>
+  </div>
+  <div class="lb-bar">
+    <span class="lb-count" id="lb-count"></span>
+    <button class="lb-wa" id="lb-wa"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.6l7.9-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a13 13 0 01-2-6.9C2.9 8.8 8.8 2.9 16 2.9c3.5 0 6.7 1.4 9.2 3.8a13 13 0 013.8 9.2c0 7.2-5.8 13-13 13zm7.1-9.7c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2s-1 1.3-1.2 1.5c-.2.2-.4.3-.8.1s-1.6-.6-3.1-1.9c-1.1-1-1.9-2.3-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg><span>Quiero este diseño</span></button>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIG — pendiente: número real de WhatsApp ===== */
+var WHATSAPP_NUMBER = "57XXXXXXXXXX"; // <-- reemplazar cuando definan el número
+var MESSAGES = {
+  "Color & Balayage":"Hola José Ortiz Beauty Studio ✨ Quiero agendar una cita de *Color & Balayage*.",
+  "Corte & Peinado":"Hola José Ortiz Beauty Studio ✨ Quiero agendar una cita de *Corte & Peinado*.",
+  "Tratamiento capilar":"Hola José Ortiz Beauty Studio ✨ Quiero información de *Tratamientos capilares*.",
+  "Maquillaje":"Hola José Ortiz Beauty Studio ✨ Quiero agendar una cita de *Maquillaje*.",
+  "Nails Spa":"Hola José Ortiz Beauty Studio ✨ Quiero agendar una cita de *Nails Spa / Uñas*.",
+  "inspiracion":"Hola José Ortiz Beauty Studio ✨ Me encanta este diseño de uñas 💅 ¿lo podemos hacer? (te adjunto la captura)",
+  "cita":"Hola José Ortiz Beauty Studio ✨ Quiero agendar una cita."
+};
+function decode(s){var t=document.createElement('textarea');t.innerHTML=s;return t.value;}
+function waLink(msg){return "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);}
+function openWa(key,custom){window.open(waLink(custom||MESSAGES[key]||MESSAGES["cita"]),"_blank");}
+document.querySelectorAll('[data-wa]').forEach(function(el){
+  el.addEventListener('click',function(e){e.preventDefault();openWa(decode(el.getAttribute('data-wa')));});
+});
+
+/* ---- carousels: arrow buttons + state ---- */
+document.querySelectorAll('.carousel-wrap').forEach(function(wrap){
+  var car=wrap.querySelector('.carousel');
+  var prev=wrap.querySelector('.cprev'), next=wrap.querySelector('.cnext');
+  function step(){var c=car.querySelector('.shot');return c?c.getBoundingClientRect().width+14:300;}
+  prev.addEventListener('click',function(){car.scrollBy({left:-step(),behavior:'smooth'});});
+  next.addEventListener('click',function(){car.scrollBy({left:step(),behavior:'smooth'});});
+  function upd(){
+    prev.hidden = car.scrollLeft<=4;
+    next.hidden = car.scrollLeft >= car.scrollWidth-car.clientWidth-4;
+  }
+  car.addEventListener('scroll',upd,{passive:true}); setTimeout(upd,60); window.addEventListener('resize',upd);
+});
+
+/* ---- LIGHTBOX with prev/next + swipe ---- */
+var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'),
+    lbCount=document.getElementById('lb-count'), lbWa=document.getElementById('lb-wa');
+var set=[], cur=0, isInsp=false;
+function render(){
+  lbImg.src=set[cur];
+  lbCount.textContent=(cur+1)+' / '+set.length;
+  lbWa.classList.toggle('show',isInsp);
+}
+function open(list,i,insp){set=list;cur=i;isInsp=insp;lb.classList.add('open');
+  lb.setAttribute('aria-hidden','false');render();}
+function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbImg.src='';}
+function go(d){cur=(cur+d+set.length)%set.length;render();}
+
+document.querySelectorAll('.carousel,.insp-grid').forEach(function(cont){
+  var insp=cont.getAttribute('data-insp')==='1';
+  var shots=[].slice.call(cont.querySelectorAll('[data-full]'));
+  var fulls=shots.map(function(s){return s.getAttribute('data-full');});
+  shots.forEach(function(s,i){s.addEventListener('click',function(){open(fulls,i,insp);});});
+});
+document.querySelector('.lb-x').addEventListener('click',close);
+document.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();go(-1);});
+document.querySelector('.lb-next').addEventListener('click',function(e){e.stopPropagation();go(1);});
+lbWa.addEventListener('click',function(e){e.stopPropagation();openWa('inspiracion');});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-stage'))close();});
+document.addEventListener('keydown',function(e){
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')close(); else if(e.key==='ArrowRight')go(1); else if(e.key==='ArrowLeft')go(-1);
+});
+/* swipe */
+var sx=0,sy=0;
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+lb.addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)) go(dx<0?1:-1);
+},{passive:true});
+
+/* fit the inspiration title to one line on any screen */
+function fitTitle(){
+  var h=document.querySelector('.insp-title'); if(!h)return;
+  var p=h.parentElement, cs=getComputedStyle(p);
+  var inner=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  h.style.display='inline-block';        // shrink to text width
+  h.style.fontSize='100px';
+  var w=h.scrollWidth||1;                // text width at 100px
+  h.style.display='';
+  var size=Math.max(18,Math.min(44,Math.floor(inner/w*100*0.97)));
+  h.style.fontSize=size+'px';
+}
+fitTitle();
+window.addEventListener('resize',fitTitle);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitTitle);}
+
+/* active nav on scroll */
+var links=[].slice.call(document.querySelectorAll('.nav a')), map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active');});
+        var a=map[en.target.id];if(a){a.classList.add('active');
+          a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section.cat').forEach(function(s){io.observe(s);});
+}
+</script>
+</body>
+</html>
